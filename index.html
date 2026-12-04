@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TheWhiteBase | Tienda Oficial de Gunpla y Modelismo en México</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Cintillo Superior de Promoción de Apertura -->
+  <div class="top-promo-bar">
+    🚀 PROMO DE APERTURA: <strong>15% OFF</strong> con el código <code>WHITEBASE15</code> | 🛡️ Empaque Protegido de Grado Coleccionista en todos los pedidos
+  </div>
+
+  <!-- HEADER / BARRA DE NAVEGACIÓN (Fiel al Wireframe) -->
+  <header class="main-header">
+    <div class="container header-grid">
+      <a href="#inicio" class="brand-logo" onclick="navigateTo('inicio'); return false;">
+        <img src="assets/logo.png" alt="Logo TheWhiteBase" onerror="this.style.display='none'">
+        <div class="brand-text">
+          <span class="brand-title">THEWHITEBASE</span>
+          <span class="brand-sub">GUNPLA &amp; MODEL KITS</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Menú principal">
+        <button class="nav-link active" data-page="inicio" onclick="navigateTo('inicio')">INICIO</button>
+        <button class="nav-link" data-page="catalogo" onclick="navigateTo('catalogo')">CATÁLOGO</button>
+        <button class="nav-link" data-page="nosotros" onclick="navigateTo('nosotros')">NOSOTROS</button>
+        <button class="nav-link" data-page="contacto" onclick="navigateTo('contacto')">CONTACTO</button>
+        <button class="nav-link" data-page="faq" onclick="navigateTo('faq')">FAQ</button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" title="Buscar en catálogo" onclick="focusCatalogSearch()">🔍</button>
+        <button class="user-btn" data-page="registro" onclick="navigateTo('registro')" id="header-user-label">👤 Cuenta</button>
+        <button class="logout-btn" id="header-logout-btn" onclick="handleLogout()" title="Cerrar sesión" style="display:none;">🚪 Cerrar sesión</button>
+        <button class="cart-btn" data-page="carrito" onclick="navigateTo('carrito')">
+          🛒 <span id="cart-badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <!-- =========================================================
+         1. PÁGINA DE INICIO (Wireframe 1)
+    ========================================================= -->
+    <section id="page-inicio" class="page-section active">
+      <!-- Banner Principal / Slider -->
+      <div class="hero-banner">
+        <div class="container hero-inner">
+          <span class="hero-badge">IMPORTACIÓN DIRECTA BANDAI SPIRITS</span>
+          <h1>NUEVOS ARRIBOS BANDAI SPIRITS — EMPAQUE COLECCIONISTA</h1>
+          <p>Maquetas plásticas articuladas originales en escalas 1/144 y 1/100 con esquineros rígidos y doble burbuja de alta densidad hasta tu puerta.</p>
+          <div class="hero-cta-group">
+            <button class="btn-primary-red" onclick="navigateTo('catalogo')">VER CATÁLOGO</button>
+            <button class="btn-secondary-outline" onclick="navigateTo('nosotros')">CONOCE NUESTRO EMPAQUE</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Productos Destacados (RX-78-2 EG, Gundam EX HG, Force Impulse RG) -->
+      <div class="container section-block">
+        <div class="section-header">
+          <h2>PRODUCTOS DESTACADOS</h2>
+          <p>Selección recomendada para constructores principiantes y coleccionistas</p>
+        </div>
+        <div id="featured-products-grid" class="products-grid-3"></div>
+      </div>
+
+      <!-- Banner de Promociones -->
+      <div class="container section-block">
+        <div class="promo-banner-box">
+          <div class="promo-info">
+            <span class="promo-tag">OFERTA ESPECIAL DE TALLER</span>
+            <h3>10% OFF EN HERRAMIENTAS DE PRECISIÓN AL ARMAR TU KIT</h3>
+            <p>Alicates de corte fino Bandai Spirits, Gundam Markers y Action Bases con descuento aplicando el cupón <strong>TALLER10</strong> en tu carrito.</p>
+          </div>
+          <button class="btn-primary-blue" onclick="filterByCategory('Herramientas y Accesorios')">VER HERRAMIENTAS</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2. PÁGINA DE CATÁLOGO (Wireframe 2: Buscador + Sidebar Filtros + Grid)
+    ========================================================= -->
+    <section id="page-catalogo" class="page-section">
+      <div class="container section-block">
+        <!-- Buscador superior -->
+        <div class="catalog-search-bar">
+          <label for="search-input" class="sr-only">Buscar modelo, escala o herramienta</label>
+          <input type="text" id="search-input" placeholder="Buscar modelo, código (ej. PR001), escala o herramienta..." oninput="applyCatalogFilters()">
+          <button class="btn-primary-blue" onclick="applyCatalogFilters()">🔍 Buscar</button>
+        </div>
+
+        <div class="catalog-layout">
+          <!-- Barra lateral de Filtros -->
+          <aside class="filters-sidebar">
+            <div class="filter-header">
+              <h3>FILTROS</h3>
+              <button class="link-reset" onclick="resetFilters()">Limpiar</button>
+            </div>
+
+            <div class="filter-group">
+              <h4>CATEGORÍAS</h4>
+              <label class="checkbox-label"><input type="checkbox" name="cat-filter" value="Entry Grade" onchange="applyCatalogFilters()"> Entry Grade (EG)</label>
+              <label class="checkbox-label"><input type="checkbox" name="cat-filter" value="High Grade" onchange="applyCatalogFilters()"> High Grade (HG)</label>
+              <label class="checkbox-label"><input type="checkbox" name="cat-filter" value="Real Grade" onchange="applyCatalogFilters()"> Real Grade (RG)</label>
+              <label class="checkbox-label"><input type="checkbox" name="cat-filter" value="Master Grade" onchange="applyCatalogFilters()"> Master Grade (MG)</label>
+              <label class="checkbox-label"><input type="checkbox" name="cat-filter" value="Herramientas y Accesorios" onchange="applyCatalogFilters()"> Herramientas y Accesorios</label>
+            </div>
+
+            <div class="filter-group">
+              <h4>RANGO DE PRECIO (MXN)</h4>
+              <div class="price-inputs">
+                <input type="number" id="price-min" placeholder="Min $" min="0" oninput="applyCatalogFilters()">
+                <span>-</span>
+                <input type="number" id="price-max" placeholder="Max $" min="0" oninput="applyCatalogFilters()">
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <h4>ESCALA</h4>
+              <label class="radio-label"><input type="radio" name="scale-filter" value="all" checked onchange="applyCatalogFilters()"> Todas</label>
+              <label class="radio-label"><input type="radio" name="scale-filter" value="1/144" onchange="applyCatalogFilters()"> 1/144 (EG / HG / RG)</label>
+              <label class="radio-label"><input type="radio" name="scale-filter" value="1/100" onchange="applyCatalogFilters()"> 1/100 (MG / MGEX)</label>
+            </div>
+          </aside>
+
+          <!-- Cuadrícula de Productos -->
+          <div class="catalog-main">
+            <div class="catalog-toolbar">
+              <h2 id="catalog-count-title">CATÁLOGO DE PRODUCTOS (50)</h2>
+              <select id="sort-select" onchange="applyCatalogFilters()">
+                <option value="default">Ordenar: Por defecto (ID)</option>
+                <option value="price-asc">Precio: Menor a mayor</option>
+                <option value="price-desc">Precio: Mayor a menor</option>
+                <option value="name-asc">Nombre: A - Z</option>
+              </select>
+            </div>
+            <div id="catalog-products-grid" class="products-grid-3"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. PÁGINA DE CARRITO DE COMPRAS (Wireframe 3 + Checkout Simulado)
+    ========================================================= -->
+    <section id="page-carrito" class="page-section">
+      <div class="container section-block">
+        <h2>MI CARRITO DE COMPRAS</h2>
+        <div class="cart-layout">
+          <div class="cart-table-wrapper">
+            <table class="cart-table">
+              <thead>
+                <tr>
+                  <th>PRODUCTO</th>
+                  <th>CANTIDAD</th>
+                  <th>PRECIO UNITARIO</th>
+                  <th>SUBTOTAL</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="cart-items-body"></tbody>
+            </table>
+            <div id="empty-cart-msg" class="empty-state" style="display:none;">
+              <p>Tu hangar está vacío. Explora nuestro catálogo de Gunpla y herramientas.</p>
+              <button class="btn-primary-blue" onclick="navigateTo('catalogo')">IR AL CATÁLOGO</button>
+            </div>
+          </div>
+
+          <!-- Resumen del Pedido -->
+          <aside class="order-summary-card">
+            <h3>RESUMEN DEL PEDIDO</h3>
+            <div class="coupon-box">
+              <input type="text" id="coupon-input" placeholder="Código (ej. WHITEBASE15)">
+              <button class="btn-secondary-dark" onclick="applyCoupon()">Aplicar</button>
+            </div>
+            <p id="coupon-feedback" class="coupon-msg"></p>
+
+            <div class="summary-row">
+              <span>Subtotal:</span>
+              <strong id="summary-subtotal">$0.00 MXN</strong>
+            </div>
+            <div class="summary-row" id="summary-discount-row" style="display:none; color:#D9232E;">
+              <span>Descuento aplicado:</span>
+              <strong id="summary-discount">-$0.00 MXN</strong>
+            </div>
+            <div class="summary-row">
+              <span>Envío Protegido (Gratis +$1,200):</span>
+              <strong id="summary-shipping">$120.00 MXN</strong>
+            </div>
+            <hr>
+            <div class="summary-row total-row">
+              <span>TOTAL (IVA incluido):</span>
+              <strong id="summary-total">$0.00 MXN</strong>
+            </div>
+            <button class="btn-primary-red full-width" onclick="openCheckoutModal()">PROCEDER AL PAGO</button>
+            <p class="secure-note">🔒 Simulación segura • Pago con Tarjeta, SPEI, PayPal u OXXO</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. PÁGINA NOSOTROS (Wireframe 4)
+    ========================================================= -->
+    <section id="page-nosotros" class="page-section">
+      <div class="container section-block">
+        <h2>SOBRE THEWHITEBASE</h2>
+        <div class="about-top-grid">
+          <div class="about-image-card">
+            <div class="workshop-visual">
+              <span class="mecha-emblem">🛡️ HANGAR OFICIAL GUNPLA MÉXICO</span>
+              <h3>Protocolo de Empaque Coleccionista</h3>
+              <p>Esquineros rígidos + Doble capa de burbuja de alta densidad en el 100% de tus cajas Bandai Spirits.</p>
+            </div>
+          </div>
+          <div class="about-history-card">
+            <h3>HISTORIA DE LA EMPRESA</h3>
+            <p><strong>TheWhiteBase</strong> nace como una tienda virtual mexicana especializada en la importación, distribución y venta al menudeo de modelismo estático articulado (<em>Gunpla - Gundam Plastic Models</em>) y suministros de precisión.</p>
+            <p>Inspirada en la icónica nave nodriza SCV-70 de la Federación Terrestre, nuestra plataforma fue creada por entusiastas del pasatiempo para eliminar los sobreprecios abusivos, las barreras aduanales y el mayor temor de todo coleccionista: recibir cajas dañadas por paquetería.</p>
+          </div>
+        </div>
+
+        <div class="mvv-grid">
+          <div class="mvv-card">
+            <h3>MISIÓN</h3>
+            <p>Proveer a la comunidad de modelistas y aficionados de México y América Latina kits originales de Gunpla y herramientas de modelismo estático de la más alta calidad, garantizando una experiencia de compra transparente, segura y respaldada por un embalaje de grado coleccionista.</p>
+          </div>
+          <div class="mvv-card">
+            <h3>VISIÓN</h3>
+            <p>Consolidar para el año 2030 un ecosistema de comercio electrónico referente que lidere el mercado hispanohablante de modelismo mecha y cultura coleccionable, reconocidos por la autenticidad de nuestro catálogo y rapidez logística.</p>
+          </div>
+          <div class="mvv-card">
+            <h3>VALORES</h3>
+            <ul>
+              <li><strong>Autenticidad:</strong> 100% productos originales Bandai Spirits.</li>
+              <li><strong>Precisión:</strong> Fichas técnicas claras y herramientas especializadas.</li>
+              <li><strong>Cuidado:</strong> Protección total al empaque oficial en cada envío.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. PÁGINA DE CONTACTO (Wireframe 5)
+    ========================================================= -->
+    <section id="page-contacto" class="page-section">
+      <div class="container section-block">
+        <h2>CONTÁCTANOS</h2>
+        <div class="contact-grid">
+          <form class="contact-form-card" onsubmit="handleContactSubmit(event)">
+            <h3>FORMULARIO DE CONTACTO</h3>
+            <label>Nombre completo:
+              <input type="text" required placeholder="Ej. Eduardo Flynn">
+            </label>
+            <label>Correo electrónico:
+              <input type="email" required placeholder="tu.correo@ejemplo.com">
+            </label>
+            <label>Asunto:
+              <input type="text" required placeholder="Consulta de stock, preventa o pedido">
+            </label>
+            <label>Mensaje:
+              <textarea rows="4" required placeholder="Escribe aquí tu consulta para nuestro equipo técnico..."></textarea>
+            </label>
+            <button type="submit" class="btn-primary-blue">ENVIAR MENSAJE</button>
+            <p id="contact-feedback" class="form-success-msg"></p>
+          </form>
+
+          <div class="contact-info-card">
+            <h3>INFORMACIÓN DIRECTA</h3>
+            <div class="info-item">
+              <strong>📞 TELÉFONO / WHATSAPP:</strong>
+              <p>+52 55 4892 7802 (Atención de Lunes a Sábado, 9:00 a 19:00 hrs)</p>
+            </div>
+            <div class="info-item">
+              <strong>✉️ CORREO ELECTRÓNICO:</strong>
+              <p>contacto@thewhitebase.com</p>
+            </div>
+            <div class="info-item">
+              <strong>🌐 REDES SOCIALES:</strong>
+              <p>Facebook / Instagram / TikTok: <strong>@thewhitebase</strong></p>
+            </div>
+            <div class="info-item">
+              <strong>📍 UBICACIÓN OPERATIVA:</strong>
+              <p>Ecatepec de Morelos, Estado de México / Zona Metropolitana CDMX (Envíos a toda la República Mexicana)</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. PÁGINA DE REGISTRO DE USUARIOS Y PEDIDOS (Wireframe 6)
+    ========================================================= -->
+    <section id="page-registro" class="page-section">
+      <div class="container section-block">
+        <div class="auth-card">
+          <div class="auth-tabs">
+            <button class="auth-tab active" id="tab-register" onclick="switchAuthTab('register')">CREAR CUENTA NUEVA</button>
+            <button class="auth-tab" id="tab-login" onclick="switchAuthTab('login')">INICIAR SESIÓN</button>
+          </div>
+
+          <form id="form-register" onsubmit="handleRegisterSubmit(event)">
+            <label>Nombre completo:
+              <input type="text" id="reg-name" required placeholder="Eduardo Samuel Correa Ortiz">
+            </label>
+            <label>Correo electrónico:
+              <input type="email" id="reg-email" required placeholder="piloto@thewhitebase.com">
+            </label>
+            <label>Contraseña:
+              <input type="password" id="reg-pass" required minlength="6" placeholder="Mínimo 6 caracteres">
+            </label>
+            <label>Confirmar contraseña:
+              <input type="password" id="reg-pass-confirm" required minlength="6" placeholder="Repite tu contraseña">
+            </label>
+            <button type="submit" class="btn-primary-red full-width">REGISTRARSE</button>
+            <p class="auth-switch-hint">¿Ya tienes cuenta? <a href="#login" onclick="switchAuthTab('login'); return false;">Inicia sesión aquí</a></p>
+          </form>
+
+          <form id="form-login" style="display:none;" onsubmit="handleLoginSubmit(event)">
+            <label>Correo electrónico:
+              <input type="email" id="login-email" required placeholder="piloto@thewhitebase.com">
+            </label>
+            <label>Contraseña:
+              <input type="password" id="login-pass" required placeholder="Tu contraseña">
+            </label>
+            <button type="submit" class="btn-primary-blue full-width">INICIAR SESIÓN</button>
+            <p class="auth-switch-hint">¿Olvidaste tu clave? <a href="#recover" onclick="showToast('📧 Se ha enviado un enlace simulado de recuperación a tu correo.'); return false;">Recuperar clave</a></p>
+          </form>
+          <p id="auth-feedback" class="form-success-msg"></p>
+          <div id="auth-logout-box" class="auth-logout-box" style="display:none;">
+            <p id="auth-session-info" class="auth-session-info"></p>
+            <button type="button" class="btn-primary-red full-width" onclick="handleLogout()">CERRAR SESIÓN</button>
+          </div>
+        </div>
+
+        <!-- Panel de Pedidos Recientes y Rastreo de Empaque -->
+        <div class="orders-history-card" id="orders-history-panel" style="max-width:760px; margin:24px auto 0;">
+          <h3>📦 MIS PEDIDOS Y RASTREO DE EMPAQUE</h3>
+          <p style="font-size:0.88rem; color:#475467; margin-bottom:12px;">Consulta el estado de preparación con protocolo de grado coleccionista de tus órdenes.</p>
+          <div id="orders-history-list">
+            <p style="font-size:0.9rem; color:#475467;">Aún no tienes pedidos registrados en esta sesión. ¡Completa una compra simulada en el carrito para verla aquí!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. PÁGINA DE PREGUNTAS FRECUENTES - FAQ (Wireframe 7)
+    ========================================================= -->
+    <section id="page-faq" class="page-section">
+      <div class="container section-block">
+        <h2>PREGUNTAS FRECUENTES (FAQ)</h2>
+
+        <div class="faq-category">
+          <h3>Categoría 1: Envíos y Empaque Coleccionista</h3>
+          <details open>
+            <summary>¿Cómo protegen las cajas durante el envío?</summary>
+            <p>Todos los paquetes llevan esquineros rígidos de cartón prensado y doble capa de plástico de burbuja de alta densidad dentro de cajas de doble corrugado para evitar abolladuras.</p>
+          </details>
+          <details>
+            <summary>¿Cuánto tarda en llegar mi pedido?</summary>
+            <p>Despachamos en un máximo de 24 horas hábiles tras confirmar el pago. El envío estándar tarda de 2 a 5 días hábiles y el exprés de 1 a 2 días hábiles en todo México.</p>
+          </details>
+        </div>
+
+        <div class="faq-category">
+          <h3>Categoría 2: Productos y Autenticidad</h3>
+          <details open>
+            <summary>¿Los kits de Bandai Spirits son originales?</summary>
+            <p>Sí, todos nuestros modelos son 100% originales de importación directa con sello oficial de Bandai Spirits / Bandai Namco.</p>
+          </details>
+          <details>
+            <summary>¿Necesito pegamento o pintura para armar los modelos?</summary>
+            <p>No. Todos los Gunpla utilizan tecnología <em>snap-fit</em> de encaje a presión y vienen moldeados en plástico multicolor. Solo recomendamos un alicate de corte fino para separar las piezas limpiamente.</p>
+          </details>
+        </div>
+
+        <div class="faq-category">
+          <h3>Categoría 3: Pagos y Devoluciones</h3>
+          <details>
+            <summary>¿Qué métodos de pago aceptan?</summary>
+            <p>Aceptamos tarjetas de crédito y débito (Visa, Mastercard, AMEX), transferencia SPEI, PayPal, Mercado Pago y depósitos en efectivo en OXXO.</p>
+          </details>
+          <details>
+            <summary>¿Cómo solicito una devolución o garantía?</summary>
+            <p>Tienes hasta 15 días naturales tras recibir tu paquete. El kit debe estar cerrado con sus bolsas interiores selladas de fábrica. Escríbenos a contacto@thewhitebase.com con tu número de orden.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="main-footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>THEWHITEBASE</h4>
+        <p>Tienda virtual mexicana especializada en Gunpla original de Bandai Spirits y herramientas de modelismo.</p>
+      </div>
+      <div>
+        <h4>NAVEGACIÓN</h4>
+        <a href="#inicio" onclick="navigateTo('inicio'); return false;">Inicio</a>
+        <a href="#catalogo" onclick="navigateTo('catalogo'); return false;">Catálogo (50 Kits)</a>
+        <a href="#nosotros" onclick="navigateTo('nosotros'); return false;">Nosotros</a>
+        <a href="#faq" onclick="navigateTo('faq'); return false;">Preguntas Frecuentes (FAQ)</a>
+      </div>
+      <div>
+        <h4>POLÍTICAS LEGALES</h4>
+        <a href="#devoluciones" onclick="openLegalModal('devoluciones'); return false;">Política de Devoluciones</a>
+        <a href="#privacidad" onclick="openLegalModal('privacidad'); return false;">Política de Privacidad</a>
+        <a href="#condiciones" onclick="openLegalModal('condiciones'); return false;">Condiciones de Compra</a>
+      </div>
+      <div>
+        <h4>REDES SOCIALES</h4>
+        <p>FB / IG / TikTok: <strong>@thewhitebase</strong></p>
+        <p>contacto@thewhitebase.com</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      THEWHITEBASE © 2026 — Proyecto de Comercio Electrónico | Todos los precios incluyen IVA (MXN)
+    </div>
+  </footer>
+
+  <!-- Botón Flotante de Soporte Técnico / WhatsApp -->
+  <button class="floating-support-btn" onclick="openSupportToast()" title="Asesoría Gunpla en vivo">
+    💬 Soporte Gunpla
+  </button>
+
+  <!-- Contenedor de Notificaciones Toast -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- MODAL DE FICHA TÉCNICA Y GALERÍA DEL PRODUCTO -->
+  <div id="product-detail-modal" class="modal-backdrop" style="display:none;">
+    <div class="modal-card modal-wide">
+      <button class="modal-close" onclick="closeModal('product-detail-modal')">✕</button>
+      <div id="product-detail-content"></div>
+    </div>
+  </div>
+
+  <!-- MODAL DE CHECKOUT SIMULADO -->
+  <div id="checkout-modal" class="modal-backdrop" style="display:none;">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal('checkout-modal')">✕</button>
+      <div id="checkout-form-view">
+        <h3>FINALIZAR COMPRA (SIMULACIÓN)</h3>
+        <p class="modal-sub">Completa tus datos de envío para generar tu orden con empaque protegido.</p>
+        <form onsubmit="completeSimulatedOrder(event)">
+          <label>Nombre del destinatario:
+            <input type="text" id="chk-name" required placeholder="Eduardo Samuel Correa Ortiz">
+          </label>
+          <label>Dirección de entrega completa:
+            <input type="text" id="chk-address" required placeholder="Calle, Número, Colonia, CP, Ciudad, Estado">
+          </label>
+          <label>Método de pago:
+            <select id="chk-payment">
+              <option value="Tarjeta de Crédito / Débito">Tarjeta de Crédito / Débito (Visa / MC)</option>
+              <option value="Transferencia SPEI">Transferencia Electrónica (SPEI)</option>
+              <option value="PayPal / Mercado Pago">PayPal / Mercado Pago</option>
+              <option value="Pago en OXXO">Pago en efectivo (OXXO)</option>
+            </select>
+          </label>
+          <div class="checkout-total-banner">
+            Total a pagar: <strong id="chk-final-total">$0.00 MXN</strong>
+          </div>
+          <button type="submit" class="btn-primary-red full-width">CONFIRMAR PEDIDO AHORA</button>
+        </form>
+      </div>
+
+      <div id="checkout-success-view" style="display:none; text-align:center;">
+        <div class="success-icon">✅</div>
+        <h3>¡PEDIDO CONFIRMADO CON ÉXITO!</h3>
+        <p>Número de Orden: <strong id="order-number-display">#TWB-2026-001</strong></p>
+        <p id="order-summary-text"></p>
+        <div class="ticket-box">
+          🛡️ Tu pedido será preparado con <strong>esquineros rígidos y doble burbuja</strong> y despachado en menos de 24 horas hábiles.
+        </div>
+        <button class="btn-primary-blue full-width" onclick="closeModal('checkout-modal')">VOLVER A LA TIENDA</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE POLÍTICAS LEGALES -->
+  <div id="legal-modal" class="modal-backdrop" style="display:none;">
+    <div class="modal-card modal-wide">
+      <button class="modal-close" onclick="closeModal('legal-modal')">✕</button>
+      <div id="legal-modal-content"></div>
+    </div>
+  </div>
+
+  <script src="products.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
